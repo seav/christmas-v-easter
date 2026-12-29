@@ -58,7 +58,7 @@ For the oblique map, we want three properties:
 3. those squares should cover exactly the two halves of the map.
 
 We get this by calling the D3 projection’s `rotate()` method with the correct
-parameters, [$\lambda$, $\phi$, $\gamma$].
+parameters, $[\lambda, \phi, \gamma]$.
 
 The first two parameters, $\lambda$ and $\phi$, are the negated coordinates of
 either the islands’ midpoint or its antipode. This places that point at the
@@ -68,13 +68,13 @@ The third parameter, $\gamma$, is one of the two directions normal to the great
 circle at the selected center point. To find it, we define a `bearing()`
 function, which implements the standard spherical trigonometric formula for
 computing $\theta$, the bearing (aka forward azimuth) from one location on the
-sphere, ($\lambda_1$, $\phi_1$), to another, ($\lambda_2$, $\phi_2$):
+sphere, $(\lambda_1, \phi_1)$, to another, $(\lambda_2, \phi_2)$:
 
 $$
-\theta = \operatorname{atan2}\bigl(
-  \sin\Delta\lambda \cos\phi_2,\;
+\theta = \mathop{\mathrm{atan2}}\bigl(
+  \sin\Delta\lambda \cos\phi_2,
   \cos\phi_1 \sin\phi_2 - \sin\phi_1 \cos\phi_2 \cos\Delta\lambda
-\bigr),
+\bigr)
 $$
 
 where
