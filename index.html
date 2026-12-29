@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Christmas v. Easter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300..700;1,300..700&family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap" rel="stylesheet">
+    <style>
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #222;
+  font-family: "Roboto", sans-serif;
+  color: #ccc;
+}
+
+h1, div, p, ul {
+  box-sizing: content-box;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 32px;
+  max-width: 720px;
+}
+
+h1 {
+  margin-top: 32px;
+  margin-bottom: 0px;
+  font-size: 32px;
+  font-weight: 300;
+  font-family: "Mohave", sans-serif;
+  color: #faf;
+  text-transform: uppercase;
+}
+
+h1 .lower {
+  text-transform: lowercase;
+}
+
+div.subtitle {
+  font-size: 24px;
+  font-weight: 200;
+  font-stretch: condensed;
+  font-style: italic;
+}
+
+p, li {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+li {
+  list-style-type: square;
+  margin-left: 30px;
+  padding-left: 10px;
+}
+
+p.byline {
+  font-size: 14px;
+}
+
+p.dingbat {
+  text-align: center;
+}
+
+p.credits {
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+a {
+  color: #eae;
+  text-decoration-color: #eae8;
+}
+
+a:hover, a:active {
+  color: #fff;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  max-width: 1600px;
+  height: auto;
+  margin: 32px auto;
+}
+
+.map-bg {
+  fill: #000;
+}
+
+.countries path    { fill: #666; }
+.countries path.AU { fill: #44c; }
+.countries path.CL { fill: #c44; }
+
+.graticule {
+  fill: none;
+  stroke: #fff2;
+  stroke-width: 1;
+}
+
+.great-circle {
+  fill: none;
+  stroke: #fafc;
+  stroke-width: 2;
+  stroke-dasharray: 5 10 5 0;
+}
+
+.voronoi .christmas { fill: #88f4; }
+.voronoi .easter    { fill: #f884; }
+
+text {
+  dominant-baseline: hanging;
+  font-family: "Mohave", sans-serif;
+  text-transform: uppercase;
+}
+
+.title .name {
+  font-size: 70px;
+  font-weight: 300;
+}
+
+.title .zone {
+  font-size: 50px;
+  font-weight: 350;
+  letter-spacing: 4px;
+}
+
+.christmas .title { fill: #ddf; }
+.easter    .title { fill: #fdd; }
+
+.christmas circle { fill: #44f; }
+.easter    circle { fill: #f44; }
+
+.label {
+  font-size: 35px;
+  font-weight: 400;
+  text-anchor: middle;
+}
+
+.christmas .label { fill: #88f; }
+.easter    .label { fill: #f88; }
+
+    </style>
+  </head>
+  <body>
+    <h1>Christmas <span class="lower">v.</span> Easter</h1>
+    <div class="subtitle">Which places on Earth are closer to Christmas Island than to Easter Island?</div>
+    <p class="byline">
+      <a href="https://en.osm.town/@seav">Eugene Alvin Villar</a> ▪
+      29 December 2026
+    </p>
+    <svg id="oblique" role="img" aria-labelledby="oblique-title" aria-describedby="oblique-desc">
+      <title id="oblique-title">Oblique equirectangular world map</title>
+      <desc id="oblique-desc">
+        Oblique equirectangular world map where the red-tinted left half
+        (“Easter Zone”) shows places closer to Chile’s Easter Island and the
+        blue-tinted right half (“Christmas Zone”) shows places closer to
+        Australia’s Christmas Island. The locations of both islands are
+        indicated by labeled red and blue dots placed along a dashed horizontal
+        center line with Easter Island in the eastern Pacific west of Chile,
+        and Christmas Island just south of Indonesia. Both Chile and Australia
+        are colored brighter to stand out. Most of the Americas is near Easter
+        Island except for a northeastern slice of Greenland, the northern part
+        of Ellesmere Island, and a small northwestern slice of Alaska including
+        most of the Aleutians. Around half of East Antarctica is closer to
+        Christmas Island. New Zealand is split along a nearly north-south line
+        with nearly all of North Island closer to Easter Island and South
+        Island split in half. Almost all of Eurasia is closer to Christmas
+        Island except for half of Portugal and roughly the western third of
+        Iceland (including Reykjavik). Most of Africa is closer to Christmas
+        Island except for the extreme western part, from western Ghana to
+        western Morocco.
+      </desc>
+    </svg>
+    <p>
+      Just before Christmas 2026, I saw <a href="https://terriblemaps.co.uk/christmas-maps/#closer-to-easter-island-or-christmas-island">a map from Terrible Maps</a>
+      aiming to show where on Earth is closer to <a href="https://en.wikipedia.org/wiki/Christmas_Island">Christmas Island</a>,
+      an external territory of Australia in the Indian Ocean, just south of the
+      Indonesian island of Java, than to <a href="https://en.wikipedia.org/wiki/Easter_Island">Easter Island</a>,
+      a special territory of Chile way out in the Pacific Ocean, and also known
+      as Rapa Nui. That map is terrible in the usual Terrible Maps fashion:
+      Greenland has no data and <a href="https://en.wikipedia.org/wiki/Omission_of_New_Zealand_from_maps">New Zealand is missing</a>.
+    </p>
+    <p>
+      While the execution is unsurprisingly terrible, the idea itself intrigued
+      me. As someone who makes maps professionally and for fun, I wondered if I
+      could make the terrible map actually awesome.
+    </p>
+    <p>
+      After a few hours of tinkering, I came up with the oblique
+      equirectangular map above. It divides the world into two hemispheres,
+      each containing the places closer to one of the islands. I rotated the
+      projection so that the two hemispheres neatly occupy the map’s two square
+      halves.
+    </p>
+    <p>Some interesting observations:</p>
+    <ul>
+      <li>
+        Nearly all of Eurasia is closer to Christmas Island, except for western
+        Portugal and western Iceland.
+      </li>
+      <li>
+        The only parts of the Americas that aren’t closer to Easter Island are
+        roughly the northeastern third of Greenland, the northern part of
+        Ellesmere Island, and a small northwestern portion of Alaska, including
+        most of the Aleutian Islands.
+      </li>
+      <li>
+        Although New Zealand is often thought of as being close to Australia,
+        most of New Zealand (including nearly all of the North Island) is
+        actually closer to Easter Island than Christmas Island. It turns out
+        that New Zealand is just far enough from Australia, Australia is just
+        big enough, and Christmas Island is just remote enough to give this
+        result!
+      </li>
+    </ul>
+    <p class="dingbat">🗺️</p>
+    <p>
+      When I started crafting the map, I thought about using a standard map
+      projection, such as the Robinson projection below, or my personal
+      favorite, the <a href="https://github.com/seav/cahill-concialdi">Cahill–Concialdi</a>.
+      But after experimenting a bit, I settled on the oblique equirectangular
+      map.
+    </p>
+    <p>
+      <svg id="robinson" role="img" aria-labelledby="robinson-title" aria-describedby="robinson-desc">
+        <title id="robinson-title">Robinson world map</title>
+        <desc id="robinson-desc">
+          Map similar to the first map in a more familiar Robinson projection
+          and without the zone and island labels
+        </desc>
+      </svg>
+    </p>
+    <p>
+      While the oblique map may look strange, I find its arrangement, with
+      its two perfectly square zones, quite pleasing. Plus, it helps promote
+      the idea that “north is up” is just an arbitrary convention.
+    </p>
+    <p class="dingbat">🗺️</p>
+    <p class="credits">
+      <strong>Resources and tech stack:</strong> Base map data from the 1:50m
+      <a href="https://www.naturalearthdata.com/">Natural Earth</a> cultural
+      vector dataset (public domain); flag icons from <a href="https://commons.wikimedia.org/wiki/Commons:WikiProject_Nuvola_2.0%2B">WikiProject Nuvola 2.0+</a>
+      (the Chilean flag is public domain and the Australian flag is licensed
+      under the <a href="https://www.gnu.org/licenses/lgpl-3.0.html">GNU Lesser General Public License v3</a>);
+      <a href="https://fonts.google.com/specimen/Mohave">Mohave</a> and
+      <a href="https://fonts.google.com/specimen/Roboto">Roboto</a> fonts
+      from Google Fonts; map rendered using the <a href="https://d3js.org/">D3 library</a>
+      with the Robinson projection from D3’s <a href="https://github.com/d3/d3-geo-projection">extended geographic projections</a>.
+      See also the <a href="">GitHub repository</a> for a more in-depth
+      explanation of the technology.
+    </p>
+    <script type="module">
+
+import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+import {geoRobinson} from "https://cdn.jsdelivr.net/npm/d3-geo-projection@4/+esm";
+
+// --- HELPER FUNCTION --------------------------------------------------------
+
+// Given a pair of coordinates, return the traditional bearing in degrees
+// from the first to the second
+const bearing = ([lon1, lat1], [lon2, lat2]) => {
+  const rad = (deg) => deg / 180 * Math.PI;
+  const p1 = rad(lat1);
+  const p2 = rad(lat2);
+  const dl = rad(lon2 - lon1);
+  return Math.atan2(
+    Math.sin(dl) * Math.cos(p2),
+    Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)
+  ) * 180 / Math.PI;
+};
+
+
+// --- CONSTANTS AND APP PARAMETERS -------------------------------------------
+
+// Declare each island's data
+// Note: Order matters: Christmas Island to the right
+const islandsData = [
+  {
+    label: 'Christmas',
+    lonLat: [105.628, -10.49],
+    iso: 'AU',
+    flag: 'Australian',
+  },
+  {
+    label: 'Easter',
+    lonLat: [-109.350, -27.12],
+    iso: 'CL',
+    flag: 'Chile',
+  },
+];
+
+// Can switch to 1:110m or 1:10m scale for better performance or fidelity
+const naturalEarthUrl = 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_0_countries_lakes.geojson';
+
+// Map parameters in SVG units
+const titleXMargin = 25;
+const titleYMargin = 35;
+const mapWidth = 2000;
+const mapHeight = mapWidth / 2;
+const leftSubtitleNudge = 4;  // Work around font rendering quirks
+
+// To fit the whole map exactly in the SVG viewBox
+const mapScaleFactor = mapWidth / (2 * Math.PI);
+
+// Calculate the fundamental map geometry
+const islandLonLats = islandsData.map(i => i.lonLat);
+const interpolate = d3.geoInterpolate(...islandLonLats);
+const quarterTurn = (Math.PI / 2) / d3.geoDistance(...islandLonLats);
+const midpointLonLat = interpolate(0.5);
+const midAntipodeLonLat = [midpointLonLat[0] - 180, -midpointLonLat[1]];  // Antipode of midpoint
+const obliqueMapRoll = bearing(midAntipodeLonLat, islandsData[0].lonLat) - 90;
+
+
+// --- MAP RENDERER -----------------------------------------------------------
+
+const renderMap = (mapId) => {
+
+  // ------ MAP, LAYERS, PROJECTION, COUNTRIES, GRATICULE ------
+
+  const svg = d3.select(`#${mapId}`)
+    .attr('viewBox', [-mapWidth / 2, -mapHeight / 2, mapWidth, mapHeight]);
+
+  const countriesGroup = svg.append('g').classed('countries', true);
+  const graticuleGroup = svg.append('g').classed('graticule', true);
+  const voronoiGroup   = svg.append('g').classed('voronoi'  , true);
+  const overlayGroup   = svg.append('g').classed('overlay'  , true);
+
+  const projection = mapId === 'oblique'
+    // For the oblique map, the rotate() parameter centers the map on the
+    // midpoint antipode and rolls it so the islands end up on the "equator"
+    ? d3.geoEquirectangular()
+      .rotate([...midAntipodeLonLat.map(l => -l), obliqueMapRoll])
+      .translate([0, 0])
+      .scale(mapScaleFactor)
+    : geoRobinson()
+      .rotate([-11.5])
+      .translate([0, 0])
+      .scale(mapScaleFactor);
+
+  const path = d3.geoPath(projection);
+
+  svg.insert('path', 'g')
+    .classed('map-bg', true)
+    .attr('d', path({type: 'Sphere'}));
+
+  // Draw the countries, with special fills for Australia and Chile
+  countriesGroup.selectAll('path')
+    .data(countries.features)
+    .join('path')
+    .attr('d', path)
+    // ISO_A2_EH works around Natural Earth's ISO_A2 = -99 values
+    .attr('class', feature => feature.properties.ISO_A2_EH);
+
+  // Draw the default 10° grid to provide context and show distortion
+  graticuleGroup.append('path')
+    .classed('graticule', true)
+    .attr('d', path(d3.geoGraticule10()));
+
+  // Draw the great circle connecting the two islands
+  graticuleGroup.append('path')
+    .classed('great-circle', true)
+    .attr('d', path({
+      type: 'Feature',
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          midpointLonLat,
+          islandsData[1].lonLat,
+          midAntipodeLonLat,
+          islandsData[0].lonLat,
+          midpointLonLat,
+        ],
+      },
+    }))
+
+
+  // ------ ZONES, MARKERS, AND TITLES ------
+
+  for (const [i, island] of islandsData.entries()) {
+
+    const className = island.label.toLowerCase();
+
+    // First island is on the right half of the map
+    const sign = i === 0 ? 1 : -1;
+
+    // Get projected location of the island
+    const xy = projection(island.lonLat);
+
+    // Construct the voronoi GeoJSON polygon as a simple hemisphere (because
+    // we only have 2 points to tesselate)
+    // Note: We could have just drawn plain <rect>s but drawing hemispheres
+    // serves as a visual check that the map is projected correctly
+    const pole = interpolate(0.5 - sign * quarterTurn);
+    const voronoi = d3.geoCircle().center(pole).radius(90)();
+
+    // Draw the voronoi screen
+    voronoiGroup.append('path')
+      .classed(className, true)
+      .attr('d', path(voronoi));
+
+    // Create group for the marker (and optional label)
+    const group = overlayGroup.append('g')
+      .classed(className, true);
+
+    // Draw the island marker
+    group.append('circle')
+      .attr('cx', xy[0])
+      .attr('cy', xy[1])
+      .attr('r', 7);
+
+    if (mapId === 'oblique') {
+
+      // Draw the island label and flag
+      const labelLines = [
+        { text: island.label, dy: 20 },
+        { text: 'Island',     dy: 55 },
+      ];
+      for (const line of labelLines) {
+        group.append('text')
+          .text(line.text)
+          .classed('label', true)
+          .attr('x', xy[0])
+          .attr('y', xy[1] + line.dy);
+      }
+      group.append('image')
+        .attr('href', `https://commons.wikimedia.org/wiki/Special:Filepath/File:Nuvola_${island.flag}_flag.svg`)
+        .attr('x', xy[0] - 25)
+        .attr('y', xy[1] + 95)
+        .attr('width', 50)
+        .attr('height', 50);
+
+      // Draw the zone title
+      const titleX = sign * (mapWidth / 2 - titleXMargin);
+      const title = group.append('text')
+        .classed('title', true)
+        .attr('y', -(mapHeight / 2 - titleYMargin))
+        .attr('text-anchor', i === 0 ? 'end' : 'start');
+      title.append('tspan')
+        .text(island.label)
+        .classed('name', true)
+        .attr('x', titleX);
+      title.append('tspan')
+        .text('zone')
+        .classed('zone', true)
+        .attr('x', titleX + (i === 1 ? leftSubtitleNudge : 0))
+        .attr('dy', '1.5em');
+    }
+  }
+};
+
+const countries = await d3.json(naturalEarthUrl);
+
+renderMap('oblique');
+renderMap('robinson');
+
+    </script>
+  </body>
+</html>
