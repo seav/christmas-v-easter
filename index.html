@@ -245,13 +245,13 @@ text {
     <p class="dingbat">🗺️</p>
     <p class="credits">
       <strong>Resources and tech stack:</strong> Base map data from the 1:50m
-      <a href="https://www.naturalearthdata.com/">Natural Earth</a> cultural
+      <a href="https://www.naturalearthdata.com">Natural Earth</a> countries
       vector dataset (public domain); flag icons from <a href="https://commons.wikimedia.org/wiki/Commons:WikiProject_Nuvola_2.0%2B">WikiProject Nuvola 2.0+</a>
       (the Chilean flag is public domain and the Australian flag is licensed
       under the <a href="https://www.gnu.org/licenses/lgpl-3.0.html">GNU Lesser General Public License v3</a>);
       <a href="https://fonts.google.com/specimen/Mohave">Mohave</a> and
       <a href="https://fonts.google.com/specimen/Roboto">Roboto</a> fonts
-      from Google Fonts; map rendered using the <a href="https://d3js.org/">D3 library</a>
+      from Google Fonts; map rendered using the <a href="https://d3js.org">D3 library</a>
       with the Robinson projection from D3’s <a href="https://github.com/d3/d3-geo-projection">extended geographic projections</a>.
       See also the <a href="https://github.com/seav/christmas-v-easter">GitHub repository</a>
       for a more in-depth explanation of the technology.
@@ -267,12 +267,12 @@ import {geoRobinson} from "https://cdn.jsdelivr.net/npm/d3-geo-projection@4/+esm
 // from the first to the second
 const bearing = ([lon1, lat1], [lon2, lat2]) => {
   const rad = (deg) => deg / 180 * Math.PI;
-  const p1 = rad(lat1);
-  const p2 = rad(lat2);
-  const dl = rad(lon2 - lon1);
+  const ϕ1 = rad(lat1);
+  const ϕ2 = rad(lat2);
+  const Δλ = rad(lon2 - lon1);
   return Math.atan2(
-    Math.sin(dl) * Math.cos(p2),
-    Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)
+    Math.sin(Δλ) * Math.cos(ϕ2),
+    Math.cos(ϕ1) * Math.sin(ϕ2) - Math.sin(ϕ1) * Math.cos(ϕ2) * Math.cos(Δλ)
   ) * 180 / Math.PI;
 };
 
@@ -394,7 +394,7 @@ const renderMap = (mapId) => {
     const xy = projection(island.lonLat);
 
     // Construct the voronoi GeoJSON polygon as a simple hemisphere (because
-    // we only have 2 points to tesselate)
+    // we only have 2 points to tessellate)
     // Note: We could have just drawn plain <rect>s but drawing hemispheres
     // serves as a visual check that the map is projected correctly
     const pole = interpolate(0.5 - sign * quarterTurn);
